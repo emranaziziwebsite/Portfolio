@@ -1,0 +1,34 @@
+---
+import { site } from "@/data/site";
+import { t, ui, withBase, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = ui[lang];
+---
+
+<section class="section" id="certificates" aria-labelledby="certificates-title">
+  <h2 class="section-title" id="certificates-title">
+    {text.sections.certificates}
+  </h2>
+
+  <div class="grid certificates-grid">
+    {site.certificates.map((cert) => (
+      <article class="card">
+        <h3>
+          {cert.emoji} {t(cert.title, lang)}
+        </h3>
+        <p>{t(cert.description, lang)}</p>
+        <div class="card-footer">
+          <span class="badge">{t(cert.badge, lang)}</span>
+          <a class="btn" href={withBase(cert.href)} target="_blank" rel="noopener noreferrer">
+            {text.certificates.view}
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

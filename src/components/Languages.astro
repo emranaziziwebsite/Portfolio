@@ -1,0 +1,26 @@
+---
+import ProgressBar from "./ProgressBar.astro";
+import { site } from "@/data/site";
+import { t, ui, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="section" id="languages" aria-labelledby="languages-title">
+  <h2 class="section-title" id="languages-title">
+    {ui[lang].sections.languages}
+  </h2>
+
+  <div class="grid languages-grid">
+    {site.languages.map((language) => (
+      <div class="card">
+        {t(language.name, lang)}
+        <ProgressBar level={language.level} label={t(language.name, lang)} />
+      </div>
+    ))}
+  </div>
+</section>

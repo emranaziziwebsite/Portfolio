@@ -1,0 +1,39 @@
+---
+import { Icon } from "astro-icon/components";
+
+import { site } from "@/data/site";
+import { t, ui, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { person } = site;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-box">
+    <div class="footer-social">
+      <a href={person.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+        <Icon name="fa6-brands:github" />
+      </a>
+      <a href={person.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <Icon name="fa6-brands:linkedin" />
+      </a>
+      <a href={`mailto:${person.email}`} title={ui[lang].footer.email} aria-label={ui[lang].footer.email}>
+        <Icon name="fa6-solid:envelope" />
+      </a>
+    </div>
+
+    <div class="footer-text">
+      <span>
+        <strong class="gradient-text">{person.name}</strong>| {t(person.tagline, lang)}
+      </span>
+      <small>
+        © {year} {person.name}
+      </small>
+    </div>
+  </div>
+</footer>

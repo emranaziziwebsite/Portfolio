@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+
+import profile from "@/assets/profile.jpg";
+import { site } from "@/data/site";
+import { t, ui, withBase, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = ui[lang].hero;
+const { person } = site;
+
+const projectCount = site.projectGroups.reduce((sum, group) => sum + group.projects.length, 0);
+const stats = [
+  { value: site.certificates.length, label: text.stats.certificates },
+  { value: projectCount, label: text.stats.projects },
+  { value: site.languages.length, label: text.stats.languages },
+];
+---
+
+<header class="hero" id="about">
+  <div class="avatar-ring">
+    <Image
+      src={profile}
+      alt={text.photoAlt}
+      width={380}
+      height={380}
+      widths={[190, 380]}
+      sizes="190px"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <h1 class="gradient-text">{person.name}</h1>
+
+  <div class="hero-role" id="hero-role" data-roles={JSON.stringify(person.roles[lang])}>
+    {text.rolePrefix}
+    <span class="typed">{person.roles[lang][0]}</span>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+
+  <div class="open-badge">{t(person.availability, lang)}</div>
+
+  {person.about.map((paragraph) => (
+    <p>{t(paragraph, lang)}</p>
+  ))}
+
+  <div class="hero-buttons">
+    <a class="btn" href={withBase(person.cv)} target="_blank" rel="noopener noreferrer">
+      <Icon name="fa6-solid:file-pdf" />
+      {text.viewCv}
+    </a>
+    <a class="btn btn-outline" href={person.github} target="_blank" rel="noopener noreferrer">
+      <Icon name="fa6-brands:github" />
+      GitHub
+    </a>
+    <a class="btn btn-outline" href={person.linkedin} target="_blank" rel="noopener noreferrer">
+      <Icon name="fa6-brands:linkedin" />
+      LinkedIn
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    {stats.map((stat) => (
+      <div class="hero-stat">
+        <strong class="gradient-text" data-count={stat.value}>
+          {stat.value}+
+        </strong>
+        <span>{stat.label}</span>
+      </div>
+    ))}
+  </div>
+</header>

@@ -1,0 +1,35 @@
+---
+import { site } from "@/data/site";
+import { t, ui, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <h2 class="section-title" id="experience-title">
+    {ui[lang].sections.experience}
+  </h2>
+
+  <div class="grid experience-grid">
+    {site.experience.map((job) => (
+      <article class="card">
+        <h3>
+          {job.emoji} {t(job.title, lang)}
+        </h3>
+        <div>
+          <span class="badge">{t(job.badge, lang)}</span>
+        </div>
+        <p class="desc">{t(job.description, lang)}</p>
+        <ul>
+          {job.highlights.map((item) => (
+            <li>{t(item, lang)}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

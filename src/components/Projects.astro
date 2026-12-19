@@ -1,0 +1,90 @@
+---
+import { Icon } from "astro-icon/components";
+
+import { site } from "@/data/site";
+import { t, ui, withBase, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = ui[lang];
+---
+
+<section class="section projects-trigger" id="projects-trigger" aria-labelledby="projects-title">
+  <h2 class="section-title" id="projects-title">
+    {text.sections.projects}
+  </h2>
+  <p>{text.projects.teaser}</p>
+  <Icon name="fa6-solid:angles-down" class="scroll-hint" aria-hidden="true" />
+</section>
+
+<div class="projects-screen" id="projects-screen" role="dialog" aria-modal="false" aria-labelledby="dashboard-title">
+  <div class="projects-header">
+    <h2 class="gradient-text" id="dashboard-title">
+      {text.projects.dashboard}
+    </h2>
+    <p>{text.projects.subtitle}</p>
+  </div>
+
+  <div class="projects-columns">
+    {site.projectGroups.map((group) => (
+      <div class="project-column">
+        <h3>
+          {group.emoji} {t(group.title, lang)}
+        </h3>
+        <div class="project-grid">
+          {group.projects.map((project) => (
+            <article class="project-card">
+              <div class="project-card-icon">
+                {project.icon.kind === "image" ? (
+                  <img src={project.icon.src} alt={t(project.icon.alt, lang)} loading="lazy" decoding="async" />
+                ) : (
+                  <Icon name={project.icon.name} aria-hidden="true" />
+                )}
+              </div>
+              <h4>{t(project.name, lang)}</h4>
+              <p>{t(project.description, lang)}</p>
+              <div class="project-card-actions">
+                {project.live ? (
+                  <a class="btn" href={withBase(project.live)} target="_blank" rel="noopener noreferrer">
+                    <Icon name="fa6-solid:arrow-up-right-from-square" /> {text.projects.viewLive}
+                  </a>
+                ) : (
+                  <span class="btn" aria-disabled="true" title={text.projects.comingSoon}>
+                    <Icon name="fa6-solid:arrow-up-right-from-square" /> {text.projects.viewLive}
+                  </span>
+                )}
+                {project.repo ? (
+                  <a class="btn btn-secondary" href={project.repo} target="_blank" rel="noopener noreferrer">
+                    <Icon name="fa6-brands:github" /> {text.projects.viewRepo}
+                  </a>
+                ) : (
+                  <span class="btn btn-secondary" aria-disabled="true" title={text.projects.comingSoon}>
+                    <Icon name="fa6-brands:github" /> {text.projects.viewRepo}
+                  </span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<button
+  type="button"
+  id="projects-close"
+  class="projects-close"
+  aria-label={text.projects.close}
+  title={text.projects.closeTitle}
+>
+  ✕
+</button>
+
+<script>
+  import { initProjectsPanel } from "@/scripts/projects-panel";
+  initProjectsPanel();
+</script>

@@ -1,0 +1,38 @@
+---
+import { Icon } from "astro-icon/components";
+
+import ProgressBar from "./ProgressBar.astro";
+import { site } from "@/data/site";
+import { t, ui, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <h2 class="section-title" id="skills-title">
+    {ui[lang].sections.skills}
+  </h2>
+
+  {site.skillGroups.map((group) => (
+    <div class="skills-group">
+      <h3 class="subheading">
+        {group.emoji} {t(group.title, lang)}
+      </h3>
+      <div class="grid skills-grid">
+        {group.skills.map((skill) => (
+          <div class="card">
+            <span class="skill-label">
+              {skill.icon ? <Icon name={skill.icon} aria-hidden="true" /> : skill.emoji}
+              {t(skill.name, lang)}
+            </span>
+            <ProgressBar level={skill.level} label={t(skill.name, lang)} />
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>

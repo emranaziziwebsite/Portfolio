@@ -1,0 +1,12 @@
+---
+interface Props {
+  level: number;
+  label: string;
+}
+
+const { level, label } = Astro.props;
+---
+
+<div class="progress" role="progressbar" aria-label={label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={level}>
+  <div class="progress-fill" style={`width: ${level}%`} data-level={level}></div>
+</div>

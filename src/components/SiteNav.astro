@@ -1,0 +1,29 @@
+---
+import { homeUrl, ui, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const nav = ui[lang].nav;
+const otherLang: Lang = lang === "en" ? "de" : "en";
+
+const links = [
+  { href: "#about", label: nav.about },
+  { href: "#certificates", label: nav.certificates },
+  { href: "#skills", label: nav.skills },
+  { href: "#experience", label: nav.experience },
+  { href: "#projects-trigger", label: nav.projects },
+  { href: "#contact", label: nav.contact },
+];
+---
+
+<nav class="site-nav" aria-label={nav.main}>
+  {links.map((link) => (
+    <a href={link.href}>{link.label}</a>
+  ))}
+  <a href={homeUrl(otherLang)} class="lang-switch" hreflang={otherLang} lang={otherLang}>
+    {nav.switchLabel}
+  </a>
+</nav>

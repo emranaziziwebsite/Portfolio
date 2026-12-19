@@ -1,0 +1,63 @@
+---
+import { ui, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = ui[lang];
+---
+
+<section class="section contact-section" id="contact" aria-labelledby="contact-title">
+  <h2 class="section-title" id="contact-title">
+    {text.sections.contact}
+  </h2>
+
+  <div class="message-container">
+    <div class="message-intro">
+      <h3>{text.contact.introTitle}</h3>
+      <p>{text.contact.intro}</p>
+    </div>
+
+    <div class="card message-box">
+      <span class="glow" aria-hidden="true"></span>
+      <h3>{text.contact.formTitle}</h3>
+
+      <form
+        id="contact-form"
+        data-success={text.contact.success}
+        data-failure={text.contact.failure}
+        data-sending={text.contact.sending}
+      >
+        <label class="sr-only" for="contact-name">
+          {text.contact.name}
+        </label>
+        <input id="contact-name" type="text" name="name" placeholder={text.contact.name} autocomplete="name" required />
+        <label class="sr-only" for="contact-email">
+          {text.contact.email}
+        </label>
+        <input
+          id="contact-email"
+          type="email"
+          name="email"
+          placeholder={text.contact.email}
+          autocomplete="email"
+          required
+        />
+        <label class="sr-only" for="contact-message">
+          {text.contact.message}
+        </label>
+        <textarea id="contact-message" name="message" placeholder={text.contact.message} rows="6" required></textarea>
+        <button class="btn" type="submit">
+          {text.contact.send}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContactForm } from "@/scripts/contact";
+  initContactForm();
+</script>

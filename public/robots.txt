@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emranaziziwebsite.github.io/Portfolio/sitemap-index.xml

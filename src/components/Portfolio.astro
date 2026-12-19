@@ -1,0 +1,50 @@
+---
+import Assistant from "./assistant/Assistant";
+import Certificates from "./Certificates.astro";
+import Contact from "./Contact.astro";
+import Experience from "./Experience.astro";
+import Hero from "./Hero.astro";
+import Languages from "./Languages.astro";
+import MatrixBackground from "./MatrixBackground.astro";
+import Projects from "./Projects.astro";
+import ScrollUI from "./ScrollUI.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteNav from "./SiteNav.astro";
+import Skills from "./Skills.astro";
+import WelcomeScreen from "./WelcomeScreen.astro";
+import { site } from "@/data/site";
+import type { Lang } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang}>
+  <WelcomeScreen lang={lang} />
+  <MatrixBackground />
+  <ScrollUI lang={lang} />
+  <SiteNav lang={lang} />
+
+  <main>
+    <Hero lang={lang} />
+    <Certificates lang={lang} />
+    <Languages lang={lang} />
+    <Skills lang={lang} />
+    <Experience lang={lang} />
+    <Projects lang={lang} />
+    <Contact lang={lang} />
+  </main>
+
+  <SiteFooter lang={lang} />
+
+  <Assistant client:idle lang={lang} site={site} base={import.meta.env.BASE_URL} />
+</BaseLayout>
+
+<script>
+  import { initEffects } from "@/scripts/effects";
+  initEffects();
+</script>
