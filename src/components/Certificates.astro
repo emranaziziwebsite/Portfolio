@@ -13,14 +13,19 @@ const text = ui[lang];
 <section class="section" id="certificates" aria-labelledby="certificates-title">
   <h2 class="section-title" id="certificates-title">
     {text.sections.certificates}
+    <span class="title-sticker" aria-hidden="true">
+      🎓
+    </span>
   </h2>
 
   <div class="grid certificates-grid">
     {site.certificates.map((cert) => (
-      <article class="card">
-        <h3>
-          {cert.emoji} {t(cert.title, lang)}
-        </h3>
+      <article class="card cert-card">
+        <span class="holo" aria-hidden="true"></span>
+        <span class="cert-emoji" aria-hidden="true">
+          {cert.emoji}
+        </span>
+        <h3>{t(cert.title, lang)}</h3>
         <p>{t(cert.description, lang)}</p>
         <div class="card-footer">
           <span class="badge">{t(cert.badge, lang)}</span>

@@ -1,4 +1,6 @@
 ---
+import { Icon } from "astro-icon/components";
+
 import { ui, type Lang } from "@/i18n/ui";
 
 interface Props {
@@ -12,6 +14,9 @@ const text = ui[lang];
 <section class="section contact-section" id="contact" aria-labelledby="contact-title">
   <h2 class="section-title" id="contact-title">
     {text.sections.contact}
+    <span class="title-sticker" aria-hidden="true">
+      💌
+    </span>
   </h2>
 
   <div class="message-container">
@@ -49,11 +54,19 @@ const text = ui[lang];
           {text.contact.message}
         </label>
         <textarea id="contact-message" name="message" placeholder={text.contact.message} rows="6" required></textarea>
-        <button class="btn" type="submit">
-          {text.contact.send}
+        <button class="btn send-btn" type="submit">
+          <span class="btn-label">{text.contact.send}</span>
+          <span class="plane" aria-hidden="true">
+            <Icon name="fa6-solid:paper-plane" />
+          </span>
         </button>
       </form>
     </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" aria-hidden="true"></span>
+    <span class="toast-text"></span>
   </div>
 </section>
 

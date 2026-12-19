@@ -15,6 +15,12 @@ const text = ui[lang].hero;
 const { person } = site;
 
 const projectCount = site.projectGroups.reduce((sum, group) => sum + group.projects.length, 0);
+const orbitIcons = site.skillGroups
+  .flatMap((group) => group.skills)
+  .filter((skill) => skill.icon && skill.level >= 60)
+  .slice(0, 7)
+  .map((skill) => ({ icon: skill.icon!, name: t(skill.name, lang) }));
+
 const stats = [
   { value: site.certificates.length, label: text.stats.certificates },
   { value: projectCount, label: text.stats.projects },
@@ -23,7 +29,17 @@ const stats = [
 ---
 
 <header class="hero" id="about">
-  <div class="avatar-ring">
+  <div class="avatar-ring" id="avatar" title={text.avatarHint}>
+    <canvas class="hero-3d" id="hero-3d" aria-hidden="true"></canvas>
+    <ul class="orbit" aria-hidden="true">
+      {orbitIcons.map((item, i) => (
+        <li style={`--i: ${i}; --n: ${orbitIcons.length}`} title={item.name}>
+          <span>
+            <Icon name={item.icon} />
+          </span>
+        </li>
+      ))}
+    </ul>
     <Image
       src={profile}
       alt={text.photoAlt}
@@ -36,7 +52,26 @@ const stats = [
     />
   </div>
 
-  <h1 class="gradient-text">{person.name}</h1>
+  <div class="hero-meta">
+    <span class="hello-chip" id="hello-chip" data-greetings={JSON.stringify(text.greetings)}>
+      <span class="wave" aria-hidden="true">
+        👋
+      </span>
+      <span class="hello-text">{text.greetings.default}</span>
+    </span>
+    <span class="clock-chip">
+      <Icon name="fa6-solid:location-dot" aria-hidden="true" />
+      {text.clock} · <time id="berlin-clock">--:--</time>
+    </span>
+  </div>
+
+  <h1 class="hero-name" aria-label={person.name}>
+    {[...person.name].map((char, i) => (
+      <span class="char" style={`--c: ${i}; --n: ${person.name.length}`} aria-hidden="true">
+        {char === " " ? "\u00a0" : char}
+      </span>
+    ))}
+  </h1>
 
   <div class="hero-role" id="hero-role" data-roles={JSON.stringify(person.roles[lang])}>
     {text.rolePrefix}
@@ -75,4 +110,8 @@ const stats = [
       </div>
     ))}
   </div>
+
+  <a class="scroll-mouse" href="#certificates" aria-label={text.scroll}>
+    <span class="wheel"></span>
+  </a>
 </header>

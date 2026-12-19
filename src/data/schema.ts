@@ -43,6 +43,8 @@ export const certificateSchema = z.object({
 
 export const languageSchema = z.object({
   name: localized,
+  /** Iconify flag icon shown in the middle of the ring. */
+  flag: iconName,
   level,
 });
 

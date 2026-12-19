@@ -91,9 +91,9 @@ export const site = siteSchema.parse({
   ],
 
   languages: [
-    { name: { en: "Dari (Native)", de: "Dari (Muttersprache)" }, level: 100 },
-    { name: { en: "English B2", de: "Englisch B2" }, level: 66 },
-    { name: { en: "German B1", de: "Deutsch B1" }, level: 52 },
+    { name: { en: "Dari (Native)", de: "Dari (Muttersprache)" }, flag: "circle-flags:af", level: 100 },
+    { name: { en: "English B2", de: "Englisch B2" }, flag: "circle-flags:gb", level: 66 },
+    { name: { en: "German B1", de: "Deutsch B1" }, flag: "circle-flags:de", level: 52 },
   ],
 
   skillGroups: [

@@ -14,6 +14,18 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
+  <svg class="footer-waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="wave-gradient" x1="0" x2="1">
+        <stop offset="0" stop-color="#38bdf8" />
+        <stop offset="0.55" stop-color="#818cf8" />
+        <stop offset="1" stop-color="#c084fc" />
+      </linearGradient>
+    </defs>
+    <path class="wave wave-1" d="M0 60 C 240 10 480 110 720 60 S 1200 10 1440 60 V120 H0Z" />
+    <path class="wave wave-2" d="M0 70 C 240 120 480 20 720 70 S 1200 120 1440 70 V120 H0Z" />
+    <path class="wave wave-3" d="M0 85 C 360 50 720 120 1080 80 S 1440 90 1440 90 V120 H0Z" />
+  </svg>
   <div class="footer-box">
     <div class="footer-social">
       <a href={person.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
@@ -32,7 +44,11 @@ const year = new Date().getFullYear();
         <strong class="gradient-text">{person.name}</strong>| {t(person.tagline, lang)}
       </span>
       <small>
-        © {year} {person.name}
+        © {year} {person.name} · {ui[lang].footer.madeWith}{" "}
+        <span class="heart" aria-label="love">
+          💜
+        </span>
+        {ui[lang].footer.inBerlin}
       </small>
     </div>
   </div>

@@ -46,5 +46,12 @@ const { lang } = Astro.props;
 
 <script>
   import { initEffects } from "@/scripts/effects";
+  import { initFun } from "@/scripts/fun";
+  import { initHero } from "@/scripts/hero";
+  import { initHero3D } from "@/scripts/hero3d";
+
   initEffects();
+  initHero();
+  initHero3D();
+  initFun();
 </script>

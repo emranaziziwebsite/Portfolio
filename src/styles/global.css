@@ -882,14 +882,14 @@
 
   .certificates-grid {
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(3, auto);
+    grid-template-rows: repeat(4, auto);
     align-items: stretch;
   }
 
   .certificates-grid .card {
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 3;
+    grid-row: span 4;
     gap: 10px;
     padding: 20px;
   }
@@ -982,51 +982,6 @@
     100% {
       transform: scale(1) rotate(0);
     }
-  }
-
-  /* ---------- Experience ---------- */
-
-  .experience-grid {
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(4, auto);
-    align-items: stretch;
-  }
-
-  .experience-grid .card {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 4;
-    gap: 6px;
-    padding: 16px 18px;
-    border-top: 3px solid rgba(var(--primary-rgb), 0.55);
-  }
-
-  .experience-grid .card:hover {
-    border-top-color: transparent;
-  }
-
-  .experience-grid .card h3 {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.3;
-  }
-
-  .experience-grid .desc {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .experience-grid ul {
-    margin: 0;
-    padding-left: 16px;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .experience-grid li::marker {
-    color: var(--primary);
   }
 
   /* ---------- Projects trigger ---------- */
@@ -1805,7 +1760,6 @@
 }
 
 @media (max-width: 900px) {
-  .experience-grid,
   .certificates-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1903,7 +1857,6 @@
     font-size: 27px;
   }
 
-  .experience-grid,
   .certificates-grid {
     grid-template-columns: 1fr;
   }

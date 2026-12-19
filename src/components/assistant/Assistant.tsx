@@ -11,6 +11,7 @@ import "./assistant.css";
 const STRINGS = {
   en: {
     launcher: "Ask me",
+    tip: "Hi! 👋 Got a question about Emran? Ask me!",
     title: "Emran's Assistant",
     subtitle: "Online · answers from this website",
     placeholder: "Ask a question…",
@@ -21,6 +22,7 @@ const STRINGS = {
   },
   de: {
     launcher: "Frag mich",
+    tip: "Hallo! 👋 Fragen zu Emran? Frag mich!",
     title: "Emrans Assistent",
     subtitle: "Online · antwortet aus dieser Website",
     placeholder: "Stelle eine Frage…",
@@ -101,6 +103,7 @@ export default function Assistant({ lang, site, base }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
+  const [tip, setTip] = useState(false);
 
   const nextId = useRef(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -131,6 +134,21 @@ export default function Assistant({ lang, site, base }: Props) {
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
   }, [messages, typing, reduceMotion]);
+
+  // Say hi with a little speech bubble, once per visit.
+  useEffect(() => {
+    const KEY = "assistant-tip-shown";
+    if (sessionStorage.getItem(KEY)) return;
+    const show = window.setTimeout(() => {
+      setTip(true);
+      sessionStorage.setItem(KEY, "1");
+    }, 7000);
+    const hide = window.setTimeout(() => setTip(false), 19000);
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+    };
+  }, []);
 
   // Close with Escape.
   useEffect(() => {
@@ -246,6 +264,32 @@ export default function Assistant({ lang, site, base }: Props) {
               </button>
             </form>
             <div className="chat-note">{text.note}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {tip && !open && (
+          <motion.div
+            className="chat-tip"
+            initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.9 }}
+            transition={{ type: "spring", stiffness: 320, damping: 20 }}
+          >
+            <button
+              type="button"
+              className="chat-tip-text"
+              onClick={() => {
+                setTip(false);
+                setOpen(true);
+              }}
+            >
+              {text.tip}
+            </button>
+            <button type="button" className="chat-tip-close" aria-label={text.close} onClick={() => setTip(false)}>
+              <X size={12} aria-hidden="true" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

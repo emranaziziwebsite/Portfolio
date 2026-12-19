@@ -1,5 +1,6 @@
 ---
-import ProgressBar from "./ProgressBar.astro";
+import { Icon } from "astro-icon/components";
+
 import { site } from "@/data/site";
 import { t, ui, type Lang } from "@/i18n/ui";
 
@@ -8,18 +9,46 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const RADIUS = 46;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 ---
 
 <section class="section" id="languages" aria-labelledby="languages-title">
   <h2 class="section-title" id="languages-title">
     {ui[lang].sections.languages}
+    <span class="title-sticker" aria-hidden="true">
+      🌍
+    </span>
   </h2>
 
   <div class="grid languages-grid">
-    {site.languages.map((language) => (
-      <div class="card">
-        {t(language.name, lang)}
-        <ProgressBar level={language.level} label={t(language.name, lang)} />
+    {site.languages.map((language, i) => (
+      <div class="card lang-card">
+        <div
+          class="lang-ring"
+          role="progressbar"
+          aria-label={t(language.name, lang)}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={language.level}
+          style={`--level: ${language.level}; --circ: ${CIRCUMFERENCE.toFixed(2)}`}
+        >
+          <svg viewBox="0 0 110 110" aria-hidden="true">
+            <defs>
+              <linearGradient id={`lang-gradient-${i}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38bdf8" />
+                <stop offset="0.55" stop-color="#818cf8" />
+                <stop offset="1" stop-color="#c084fc" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="55" cy="55" r={RADIUS} />
+            <circle class="ring-fill" cx="55" cy="55" r={RADIUS} stroke={`url(#lang-gradient-${i})`} />
+          </svg>
+          <span class="lang-flag">
+            <Icon name={language.flag} />
+          </span>
+        </div>
+        <span class="lang-name">{t(language.name, lang)}</span>
       </div>
     ))}
   </div>

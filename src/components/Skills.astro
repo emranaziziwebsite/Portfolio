@@ -10,12 +10,31 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const ribbon = site.skillGroups.flatMap((group) => group.skills).filter((skill) => skill.icon);
 ---
 
 <section class="section" id="skills" aria-labelledby="skills-title">
   <h2 class="section-title" id="skills-title">
     {ui[lang].sections.skills}
+    <span class="title-sticker" aria-hidden="true">
+      ⚡
+    </span>
   </h2>
+
+  <div class="skill-ribbon" aria-hidden="true">
+    <div class="skill-ribbon-track">
+      {[0, 1].map(() => (
+        <ul>
+          {ribbon.map((skill) => (
+            <li>
+              <Icon name={skill.icon!} />
+              {t(skill.name, lang)}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
 
   {site.skillGroups.map((group) => (
     <div class="skills-group">

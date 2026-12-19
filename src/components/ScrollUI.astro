@@ -6,10 +6,28 @@ interface Props {
   lang: Lang;
 }
 
-const label = ui[Astro.props.lang].backToTop;
+const text = ui[Astro.props.lang];
+const label = text.backToTop;
+const dots = [
+  { href: "#about", label: text.nav.about },
+  { href: "#certificates", label: text.nav.certificates },
+  { href: "#languages", label: text.sections.languages },
+  { href: "#skills", label: text.nav.skills },
+  { href: "#experience", label: text.nav.experience },
+  { href: "#projects-trigger", label: text.nav.projects },
+  { href: "#contact", label: text.nav.contact },
+];
 ---
 
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <button type="button" class="back-to-top" id="back-to-top" aria-label={label} title={label}>
   <Icon name="fa6-solid:arrow-up" />
 </button>
+
+<nav class="side-dots" aria-label={text.nav.main}>
+  {dots.map((dot) => (
+    <a href={dot.href} data-label={dot.label} aria-label={dot.label}></a>
+  ))}
+</nav>
+
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>

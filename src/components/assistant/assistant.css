@@ -370,3 +370,84 @@
     height: calc(100dvh - 150px);
   }
 }
+
+/* Speech bubble that greets visitors once */
+.chat-tip {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  z-index: 1100;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 250px;
+  padding: 12px 10px 12px 15px;
+  border-radius: 18px 18px 6px 18px;
+  background: rgba(10, 15, 27, 0.94);
+  border: 1px solid rgba(var(--secondary-rgb), 0.45);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(var(--secondary-rgb), 0.2);
+  backdrop-filter: blur(14px);
+  transform-origin: bottom right;
+}
+
+.chat-tip-text {
+  padding: 0;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.chat-tip-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.chat-tip-close:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* The little robot on the launcher wiggles now and then */
+.chat-launcher:not(.open) .chat-launcher-icon svg {
+  animation: bot-wiggle 4s ease-in-out infinite;
+}
+
+@keyframes bot-wiggle {
+  0%,
+  80%,
+  100% {
+    rotate: 0deg;
+  }
+  84% {
+    rotate: -14deg;
+  }
+  88% {
+    rotate: 12deg;
+  }
+  92% {
+    rotate: -6deg;
+  }
+}
+
+@media (max-width: 600px) {
+  .chat-tip {
+    right: 14px;
+    bottom: 78px;
+  }
+}
