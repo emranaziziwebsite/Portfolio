@@ -66,7 +66,7 @@ const t = STRINGS[LANG];
     ctx.fillStyle = "rgba(0,0,0,0.03)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "rgba(0,247,255,0.15)";
+    ctx.fillStyle = "rgba(56,189,248,0.16)";
     ctx.font = fontSize + "px monospace";
 
     for (let i = 0; i < drops.length; i++) {
@@ -109,7 +109,7 @@ function initWelcomeScreen() {
     if (index < text.length) {
       typingEl.textContent += text.charAt(index);
       index++;
-      setTimeout(typeText, 55);
+      setTimeout(typeText, 26);
     }
   }
 
@@ -117,12 +117,12 @@ function initWelcomeScreen() {
 
   setTimeout(() => {
     typingEl.classList.add("glitch");
-  }, 1200);
+  }, 900);
 
   setTimeout(() => {
     typingEl.classList.remove("glitch");
     typingEl.textContent = t.systemReady;
-  }, 2500);
+  }, 1150);
 
   setTimeout(() => {
     screen.style.opacity = "0";
@@ -131,8 +131,8 @@ function initWelcomeScreen() {
       screen.style.display = "none";
       document.body.classList.remove("is-loading");
       document.body.classList.add("loaded");
-    }, 800);
-  }, 3800);
+    }, 500);
+  }, 1700);
 }
 
 /* =========================================================
