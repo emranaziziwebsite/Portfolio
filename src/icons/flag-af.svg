@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="af-circle"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+  <g clip-path="url(#af-circle)">
+    <!-- Islamic Republic of Afghanistan flag (2013–2021): black, red, green -->
+    <rect width="171" height="512" fill="#000"/>
+    <rect x="171" width="170" height="512" fill="#d32011"/>
+    <rect x="341" width="171" height="512" fill="#007a36"/>
+    <!-- National emblem in white -->
+    <g fill="none" stroke="#fff" stroke-linecap="round">
+      <!-- wheat wreath -->
+      <path d="M236 352 C 176 340 150 280 166 214" stroke-width="16" stroke-dasharray="11 7"/>
+      <path d="M276 352 C 336 340 362 280 346 214" stroke-width="16" stroke-dasharray="11 7"/>
+      <path d="M226 350 C 190 330 172 300 170 262" stroke-width="5"/>
+      <path d="M286 350 C 322 330 340 300 342 262" stroke-width="5"/>
+      <!-- shahada / takbir lines above the mosque -->
+      <path d="M226 186 H286 M234 200 H278" stroke-width="7"/>
+      <!-- flags beside the mosque -->
+      <path d="M196 300 V226 M316 300 V226" stroke-width="5"/>
+    </g>
+    <g fill="#fff">
+      <!-- rising sun rays -->
+      <path d="M256 150 l6 22 h-12 z M222 160 l14 18 -10 6 z M290 160 l-14 18 10 6 z"/>
+      <!-- mosque with mihrab -->
+      <path d="M212 300 V244 L224 232 H288 L300 244 V300 Z M244 300 V270 a12 12 0 0 1 24 0 V300 Z" fill-rule="evenodd"/>
+      <rect x="226" y="218" width="60" height="10" rx="3"/>
+      <path d="M196 226 h20 l-6 8 6 8 h-20 z M316 226 h-20 l6 8 -6 8 h20 z"/>
+      <!-- ribbon -->
+      <path d="M200 318 Q 256 340 312 318 L 318 334 Q 256 358 194 334 Z"/>
+    </g>
+  </g>
+</svg>

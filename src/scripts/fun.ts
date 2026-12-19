@@ -1,5 +1,5 @@
 /**
- * Playful extras: cursor glow, click sparkles, side-dot navigation,
+ * Playful extras: click sparkles, side-dot navigation,
  * magnetic buttons, the experience timeline and the language rings.
  */
 import { animate, inView } from "motion";
@@ -8,37 +8,6 @@ import { confetti } from "./confetti";
 import { prefersReducedMotion } from "./motion-prefs";
 
 const finePointer = (): boolean => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-/* Soft glow that trails the mouse and grows over links and buttons */
-function initCursorGlow(): void {
-  const glow = document.getElementById("cursor-glow");
-  if (!glow || !finePointer() || prefersReducedMotion()) return;
-
-  const target = { x: -200, y: -200 };
-  const pos = { ...target };
-  let frame = 0;
-
-  const loop = (): void => {
-    pos.x += (target.x - pos.x) * 0.18;
-    pos.y += (target.y - pos.y) * 0.18;
-    glow.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
-    frame = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.3 ? requestAnimationFrame(loop) : 0;
-  };
-
-  document.addEventListener(
-    "pointermove",
-    (event) => {
-      target.x = event.clientX;
-      target.y = event.clientY;
-      glow.classList.add("on");
-      const hot = event.target instanceof Element && event.target.closest("a, button, input, textarea, .card");
-      glow.classList.toggle("hot", Boolean(hot));
-      if (!frame) frame = requestAnimationFrame(loop);
-    },
-    { passive: true },
-  );
-  document.addEventListener("pointerleave", () => glow.classList.remove("on"));
-}
 
 /* Little stars and sparkles that pop out where you click */
 function initClickSparkles(): void {
@@ -157,7 +126,6 @@ function initEasterEgg(): void {
 }
 
 export function initFun(): void {
-  initCursorGlow();
   initClickSparkles();
   initSideDots();
   initMagnetic();

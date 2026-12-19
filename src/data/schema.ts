@@ -10,7 +10,8 @@ export const localized = z.object({
 const level = z.number().int().min(0).max(100);
 
 /** An Iconify icon name such as "fa6-brands:github" or "simple-icons:latex". */
-const iconName = z.string().regex(/^[a-z0-9-]+:[a-z0-9-]+$/, "Use an Iconify name like 'fa6-solid:globe'");
+/** Iconify name like "fa6-solid:globe", or a local icon from src/icons like "flag-af". */
+const iconName = z.string().regex(/^[a-z0-9-]+(:[a-z0-9-]+)?$/, "Use an Iconify name like 'fa6-solid:globe'");
 
 /** A link that is either a site file (starts with "/") or a full URL. */
 const href = z.string().refine((v) => v.startsWith("/") || /^https?:\/\//.test(v) || v.startsWith("mailto:"), {

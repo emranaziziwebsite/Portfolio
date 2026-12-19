@@ -12,7 +12,8 @@ const { lang } = Astro.props;
 const text = ui[lang];
 ---
 
-<section class="section projects-trigger" id="projects-trigger" aria-labelledby="projects-title">
+<section class="section projects-trigger has-scene" id="projects-trigger" aria-labelledby="projects-title">
+  <canvas class="scene scene-knot" data-scene="knot" aria-hidden="true"></canvas>
   <h2 class="section-title" id="projects-title">
     {text.sections.projects}
   </h2>

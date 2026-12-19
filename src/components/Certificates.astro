@@ -10,7 +10,8 @@ const { lang } = Astro.props;
 const text = ui[lang];
 ---
 
-<section class="section" id="certificates" aria-labelledby="certificates-title">
+<section class="section has-scene" id="certificates" aria-labelledby="certificates-title">
+  <canvas class="scene scene-floaties" data-scene="floaties" aria-hidden="true"></canvas>
   <h2 class="section-title" id="certificates-title">
     {text.sections.certificates}
     <span class="title-sticker" aria-hidden="true">

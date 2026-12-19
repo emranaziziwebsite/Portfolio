@@ -100,7 +100,7 @@ export const ui = {
       experience: "Erfahrung",
       projects: "Projekte",
       contact: "Kontakt & Nachricht",
-      switchLabel: "🇬🇧 English",
+      switchLabel: "🇺🇸 English",
       main: "Hauptnavigation",
     },
     hero: {

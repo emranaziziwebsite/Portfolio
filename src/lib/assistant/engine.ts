@@ -99,6 +99,8 @@ const INTENT_WORDS: Record<Intent, string[]> = {
     "english",
     "german",
     "dari",
+    "pashto",
+    "paschtu",
     "sprache",
     "sprachen",
     "spricht",

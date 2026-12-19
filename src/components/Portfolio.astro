@@ -7,6 +7,7 @@ import Hero from "./Hero.astro";
 import Languages from "./Languages.astro";
 import MatrixBackground from "./MatrixBackground.astro";
 import Projects from "./Projects.astro";
+import SceneDivider from "./SceneDivider.astro";
 import ScrollUI from "./ScrollUI.astro";
 import SiteFooter from "./SiteFooter.astro";
 import SiteNav from "./SiteNav.astro";
@@ -33,8 +34,10 @@ const { lang } = Astro.props;
     <Hero lang={lang} />
     <Certificates lang={lang} />
     <Languages lang={lang} />
+    <SceneDivider />
     <Skills lang={lang} />
     <Experience lang={lang} />
+    <SceneDivider />
     <Projects lang={lang} />
     <Contact lang={lang} />
   </main>
@@ -48,10 +51,10 @@ const { lang } = Astro.props;
   import { initEffects } from "@/scripts/effects";
   import { initFun } from "@/scripts/fun";
   import { initHero } from "@/scripts/hero";
-  import { initHero3D } from "@/scripts/hero3d";
+  import { initScenes } from "@/scripts/scene3d";
 
   initEffects();
   initHero();
-  initHero3D();
+  initScenes();
   initFun();
 </script>

@@ -34,6 +34,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     // Three.js (3D hero) is large but loaded lazily after the page is ready.
-    build: { chunkSizeWarningLimit: 600 },
+    build: { chunkSizeWarningLimit: 800 },
   },
 });

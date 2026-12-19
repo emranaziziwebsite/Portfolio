@@ -15,12 +15,6 @@ const text = ui[lang].hero;
 const { person } = site;
 
 const projectCount = site.projectGroups.reduce((sum, group) => sum + group.projects.length, 0);
-const orbitIcons = site.skillGroups
-  .flatMap((group) => group.skills)
-  .filter((skill) => skill.icon && skill.level >= 60)
-  .slice(0, 7)
-  .map((skill) => ({ icon: skill.icon!, name: t(skill.name, lang) }));
-
 const stats = [
   { value: site.certificates.length, label: text.stats.certificates },
   { value: projectCount, label: text.stats.projects },
@@ -30,16 +24,7 @@ const stats = [
 
 <header class="hero" id="about">
   <div class="avatar-ring" id="avatar" title={text.avatarHint}>
-    <canvas class="hero-3d" id="hero-3d" aria-hidden="true"></canvas>
-    <ul class="orbit" aria-hidden="true">
-      {orbitIcons.map((item, i) => (
-        <li style={`--i: ${i}; --n: ${orbitIcons.length}`} title={item.name}>
-          <span>
-            <Icon name={item.icon} />
-          </span>
-        </li>
-      ))}
-    </ul>
+    <canvas class="hero-3d" data-scene="globe" aria-hidden="true"></canvas>
     <Image
       src={profile}
       alt={text.photoAlt}
