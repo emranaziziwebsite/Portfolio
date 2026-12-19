@@ -12,10 +12,8 @@
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: #070b14;
-  --color-bg-soft: #0f1626;
   --color-bg-deep: #04070d;
   --color-primary: #38bdf8;
-  --color-primary-hover: #0ea5e9;
   --color-secondary: #818cf8;
   --color-accent: #c084fc;
   --color-text: #e8edf5;
@@ -26,9 +24,6 @@
   --radius-card: 16px;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --animate-gradient-flow: gradient-flow 8s linear infinite;
-  --animate-spin-slow: spin 6s linear infinite;
 }
 
 /* =========================================================
@@ -38,12 +33,10 @@
 :root {
   --bg: var(--color-bg);
   --bg-rgb: 7, 11, 20;
-  --bg-soft: var(--color-bg-soft);
   --bg-deep: var(--color-bg-deep);
 
   --primary: var(--color-primary);
   --primary-rgb: 56, 189, 248;
-  --primary-hover: var(--color-primary-hover);
   --secondary: var(--color-secondary);
   --secondary-rgb: 129, 140, 248;
   --accent-3: var(--color-accent);
@@ -513,6 +506,12 @@
       transparent 70%
     );
     animation: halo-breathe 5s ease-in-out infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   @keyframes halo-breathe {

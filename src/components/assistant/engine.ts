@@ -16,7 +16,7 @@ export type Block =
 
 export type Inline = { type: "text"; text: string; bold?: boolean } | LinkItem;
 
-export interface LinkItem {
+interface LinkItem {
   type: "link";
   label: string;
   href: string;
@@ -240,7 +240,7 @@ const STOP_WORDS = new Set([
 
 /* ---------- text helpers ---------- */
 
-export function normalize(text: string): string {
+function normalize(text: string): string {
   return text
     .toLowerCase()
     .replace(/ß/g, "ss")
@@ -254,7 +254,7 @@ function escapeRegExp(value: string): string {
 }
 
 /** Whole-word match, so "fea" does not match "feature". */
-export function hasWord(query: string, word: string): boolean {
+function hasWord(query: string, word: string): boolean {
   const w = normalize(word);
   if (!w) return false;
   return new RegExp(`(^|[^a-z0-9äöü])${escapeRegExp(w)}([^a-z0-9äöü]|$)`).test(query);
@@ -285,7 +285,7 @@ function levelWord(level: number, lang: Lang): string {
   return words[3];
 }
 
-export interface AssistantContext {
+interface AssistantContext {
   site: Site;
   lang: Lang;
   /** Turns a site path like "/documents/cv.pdf" into a full link. */

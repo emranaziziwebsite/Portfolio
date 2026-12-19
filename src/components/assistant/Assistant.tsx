@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
 
 import type { Site } from "@/data/schema";
-import { answer, greeting, type Block, type Inline, type Reply } from "@/lib/assistant/engine";
+import { answer, greeting, type Block, type Inline, type Reply } from "./engine";
 import type { Lang } from "@/i18n/ui";
 
 import "./assistant.css";

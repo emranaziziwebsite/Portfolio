@@ -1,7 +1,7 @@
 import { z } from "astro/zod";
 
 /** A piece of text in both site languages. */
-export const localized = z.object({
+const localized = z.object({
   en: z.string().min(1),
   de: z.string().min(1),
 });
@@ -32,7 +32,7 @@ export const personSchema = z.object({
   tagline: localized,
 });
 
-export const certificateSchema = z.object({
+const certificateSchema = z.object({
   emoji: z.string(),
   title: localized,
   description: localized,
@@ -42,14 +42,14 @@ export const certificateSchema = z.object({
   keywords: z.array(z.string()).default([]),
 });
 
-export const languageSchema = z.object({
+const languageSchema = z.object({
   name: localized,
   /** Iconify flag icon shown in the middle of the ring. */
   flag: iconName,
   level,
 });
 
-export const skillSchema = z.object({
+const skillSchema = z.object({
   name: localized,
   /** Iconify icon shown before the name, or an emoji when there is no logo. */
   icon: iconName.optional(),
@@ -57,14 +57,14 @@ export const skillSchema = z.object({
   level,
 });
 
-export const skillGroupSchema = z.object({
+const skillGroupSchema = z.object({
   id: z.enum(["programming", "it", "soft"]),
   emoji: z.string(),
   title: localized,
   skills: z.array(skillSchema).min(1),
 });
 
-export const experienceSchema = z.object({
+const experienceSchema = z.object({
   emoji: z.string(),
   title: localized,
   badge: localized,
@@ -78,7 +78,7 @@ const projectIcon = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("icon"), name: iconName }),
 ]);
 
-export const projectSchema = z.object({
+const projectSchema = z.object({
   name: localized,
   description: localized,
   icon: projectIcon,
@@ -88,7 +88,7 @@ export const projectSchema = z.object({
   repo: href.optional(),
 });
 
-export const projectGroupSchema = z.object({
+const projectGroupSchema = z.object({
   id: z.enum(["client", "personal", "academic"]),
   emoji: z.string(),
   title: localized,
@@ -108,9 +108,8 @@ export type Localized = z.infer<typeof localized>;
 export type Site = z.infer<typeof siteSchema>;
 export type Person = Site["person"];
 export type Certificate = Site["certificates"][number];
-export type SpokenLanguage = Site["languages"][number];
-export type SkillGroup = Site["skillGroups"][number];
+type SkillGroup = Site["skillGroups"][number];
 export type Skill = SkillGroup["skills"][number];
 export type Experience = Site["experience"][number];
-export type ProjectGroup = Site["projectGroups"][number];
+type ProjectGroup = Site["projectGroups"][number];
 export type Project = ProjectGroup["projects"][number];

@@ -6,7 +6,7 @@ import type { Localized } from "@/data/schema";
 
 export const languages = { en: "English", de: "Deutsch" } as const;
 export type Lang = keyof typeof languages;
-export const defaultLang: Lang = "en";
+const defaultLang: Lang = "en";
 
 export const ui = {
   en: {
@@ -153,8 +153,6 @@ export const ui = {
     backToTop: "Nach oben",
   },
 } as const;
-
-export type UI = (typeof ui)[Lang];
 
 /** Pick the right language out of a `{ en, de }` value. */
 export function t(value: Localized, lang: Lang): string {
