@@ -13,7 +13,8 @@ const { lang } = Astro.props;
 const ribbon = site.skillGroups.flatMap((group) => group.skills).filter((skill) => skill.icon);
 ---
 
-<section class="section" id="skills" aria-labelledby="skills-title">
+<section class="section has-scene" id="skills" aria-labelledby="skills-title">
+  <canvas class="scene scene-title" data-scene="desk" aria-hidden="true"></canvas>
   <h2 class="section-title" id="skills-title">
     {ui[lang].sections.skills}
     <span class="title-sticker" aria-hidden="true">

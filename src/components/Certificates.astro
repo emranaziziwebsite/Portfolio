@@ -11,7 +11,7 @@ const text = ui[lang];
 ---
 
 <section class="section has-scene" id="certificates" aria-labelledby="certificates-title">
-  <canvas class="scene scene-floaties" data-scene="floaties" aria-hidden="true"></canvas>
+  <canvas class="scene scene-title" data-scene="awards" aria-hidden="true"></canvas>
   <h2 class="section-title" id="certificates-title">
     {text.sections.certificates}
     <span class="title-sticker" aria-hidden="true">
@@ -23,6 +23,11 @@ const text = ui[lang];
     {site.certificates.map((cert) => (
       <article class="card cert-card">
         <span class="holo" aria-hidden="true"></span>
+        <span class="cert-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
+          </svg>
+        </span>
         <span class="cert-emoji" aria-hidden="true">
           {cert.emoji}
         </span>

@@ -16,7 +16,7 @@ function initClickSparkles(): void {
   const colors = ["#38bdf8", "#818cf8", "#c084fc", "#f472b6", "#facc15"];
 
   document.addEventListener("pointerdown", (event) => {
-    if (event.target instanceof Element && event.target.closest("input, textarea, .chat-panel, #avatar")) return;
+    if (event.target instanceof Element && event.target.closest("input, textarea, .chat-panel")) return;
     for (let i = 0; i < 7; i++) {
       const spark = document.createElement("span");
       spark.className = "sparkle";

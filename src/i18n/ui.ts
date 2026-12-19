@@ -44,7 +44,6 @@ export const ui = {
       },
       clock: "Berlin",
       scroll: "Scroll down",
-      avatarHint: "Click me!",
     },
     sections: {
       certificates: "Certificates & Education",
@@ -117,7 +116,6 @@ export const ui = {
       },
       clock: "Berlin",
       scroll: "Nach unten scrollen",
-      avatarHint: "Klick mich!",
     },
     sections: {
       certificates: "Zertifikate & Ausbildung",

@@ -499,13 +499,32 @@
     filter: drop-shadow(0 0 18px rgba(var(--secondary-rgb), 0.55));
   }
 
+  /* soft glow that gently "breathes" behind the photo */
   .avatar-ring::after {
     content: "";
     position: absolute;
-    inset: -18px;
+    inset: -34px;
+    z-index: -1;
     border-radius: 50%;
-    border: 1px dashed rgba(var(--primary-rgb), 0.35);
-    animation: spin 30s linear infinite reverse;
+    background: radial-gradient(
+      circle,
+      rgba(var(--secondary-rgb), 0.38),
+      rgba(var(--primary-rgb), 0.12) 45%,
+      transparent 70%
+    );
+    animation: halo-breathe 5s ease-in-out infinite;
+  }
+
+  @keyframes halo-breathe {
+    0%,
+    100% {
+      opacity: 0.7;
+      scale: 0.96;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.06;
+    }
   }
 
   .avatar-ring img {

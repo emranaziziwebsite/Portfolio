@@ -1,6 +1,4 @@
-/** Hero extras: time-of-day greeting, live Berlin clock, and a confetti avatar. */
-import { confetti } from "./confetti";
-
+/** Hero extras: time-of-day greeting and a live Berlin clock. */
 const TIME_ZONE = "Europe/Berlin";
 
 function berlinHour(): number {
@@ -43,18 +41,7 @@ function initClock(): void {
   window.setInterval(tick, 15_000);
 }
 
-function initAvatarConfetti(): void {
-  const avatar = document.getElementById("avatar");
-  avatar?.addEventListener("click", (event) => {
-    avatar.classList.remove("boop");
-    void avatar.offsetWidth; // restart the animation
-    avatar.classList.add("boop");
-    confetti({ x: event.clientX, y: event.clientY, count: 70, shapes: ["heart", "star", "circle"] });
-  });
-}
-
 export function initHero(): void {
   initGreeting();
   initClock();
-  initAvatarConfetti();
 }
