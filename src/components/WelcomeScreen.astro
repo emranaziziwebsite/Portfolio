@@ -8,15 +8,32 @@ interface Props {
 const text = ui[Astro.props.lang].welcome;
 ---
 
-<div class="welcome-screen" id="welcome-screen" data-text={text.text} data-ready={text.ready} aria-hidden="true">
-  <div class="welcome-box">
-    <div class="welcome-logo">EA</div>
-    <div class="welcome-text" id="welcome-text"></div>
-    <div class="glow-line"></div>
-    <div class="loader-bar">
-      <div class="loader-fill"></div>
+<div class="welcome-screen" id="welcome-screen" aria-hidden="true">
+  <div class="term">
+    <div class="term-bar">
+      <span class="term-dot"></span>
+      <span class="term-dot"></span>
+      <span class="term-dot"></span>
+      <span class="term-title">emran@berlin: ~/portfolio</span>
     </div>
-    <div class="welcome-sub">{text.loading}</div>
+    <div class="term-body">
+      <p class="term-line">
+        <span class="term-prompt">❯</span> <span id="term-cmd" data-cmd="npm run emran"></span>
+        <span class="term-caret"></span>
+      </p>
+      {text.steps.map((step) => (
+        <p class="term-line term-step">
+          <span class="term-ok">✓</span> {step}
+        </p>
+      ))}
+      <p class="term-line term-step">
+        <span class="term-progress">
+          <span class="term-progress-fill"></span>
+        </span>
+        <span class="term-pct">100%</span>
+      </p>
+      <p class="term-line term-step term-ready">{text.ready}</p>
+    </div>
   </div>
 </div>
 
