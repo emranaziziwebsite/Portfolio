@@ -16,8 +16,9 @@ export const ui = {
         "Portfolio of Emran Azizi — Software Engineering student in Berlin. Skills, experience, projects, certificates and contact.",
     },
     welcome: {
-      steps: ["Compiling skills", "Bundling projects", "Brewing coffee ☕"],
-      ready: "Ready! Welcome to my portfolio 👋",
+      text: "Welcome to Emran Azizi Portfolio",
+      ready: "System Ready",
+      loading: "Initializing Portfolio System...",
     },
     nav: {
       about: "About",
@@ -87,8 +88,9 @@ export const ui = {
         "Portfolio von Emran Azizi — Student der Softwaretechnik in Berlin. Fähigkeiten, Erfahrung, Projekte, Zertifikate und Kontakt.",
     },
     welcome: {
-      steps: ["Fähigkeiten kompilieren", "Projekte bündeln", "Kaffee kochen ☕"],
-      ready: "Bereit! Willkommen in meinem Portfolio 👋",
+      text: "Willkommen im Portfolio von Emran Azizi",
+      ready: "System Bereit",
+      loading: "Portfolio-System wird initialisiert...",
     },
     nav: {
       about: "Über mich",
